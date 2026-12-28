@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpritePress · 3D icon studio</title>
+<meta name="description" content="Make transparent game icons from FBX, GLB, OBJ and STL models. Compose, light and export pixel art or smooth PNGs in your browser.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff612c' d='M1 8 16 0 31 8 31 24 16 32 1 24Z'/%3E%3C/svg%3E"></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path fill="#ff632d" d="M17 1h4v3h6v3h6v6h-6v3h-6v3h-6v-3H9v-3H3V7h6V4h8zM3 16h6v3h6v3h2v13h-2v-3H9v-3H3zM33 16v13h-6v3h-6v3h-2V22h2v-3h6v-3z"/></svg>SpritePress</div>
+<button id="help"><i data-i="help"></i> <span>How to use</span></button><button class="primary" id="import"><i data-i="upload"></i>Import model</button>
+<input hidden id="file" type="file" multiple accept=".fbx,.glb,.gltf,.stl,.obj,.png,.jpg,.jpeg,.bmp,.webp,.tga"></header>
+<main><section class="workbench">
+<div class="stage" id="stage">
+<div class="stagetop" hidden><div id="current"><i data-i="box"></i><span id="filename"></span><button hidden id="textures" title="Manage FBX textures">Textures</button></div>
+<div class="views"><button id="model" aria-pressed="false">3D view</button><button id="icon" aria-pressed="true">Icon</button></div></div>
+<div class="viewport" hidden><div class="frame"><div class="corners"></div><canvas id="preview" tabindex="0" aria-label="Model preview. Drag or use arrow keys to rotate."></canvas></div></div>
+<div class="stagebase" hidden><button id="resetView" title="Reset view" aria-label="Reset view"><i data-i="reset"></i></button><div class="zoom"><button id="minus" aria-label="Zoom out"><i data-i="minus"></i></button><button id="level" title="Fit model">100%</button><button id="plus" aria-label="Zoom in"><i data-i="plus"></i></button></div><button id="grid" title="Toggle grid" aria-label="Toggle grid" aria-pressed="true"><i data-i="grid"></i></button></div>
+<button id="empty" aria-label="Browse for a 3D model">
+<svg width="90" height="90" aria-hidden="true" viewBox="0 0 90 90" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 22V6h16M69 6h16v16M5 68v16h16M69 84h16V68" stroke="#86859d"/>
+<g stroke="#ff895a"><path d="M45 15 73 30 45 45 17 30Z" fill="#ff845346"/><path d="M17 30v31l28 15V45Z" fill="#ff70381c"/><path d="M73 30v31L45 76V45Z" fill="#ff70382c"/></g></svg>
+<strong>Drop a 3D model here</strong>
+<span>or <u>browse files</u></span>
+<small>FBX · GLB · glTF · OBJ · STL</small>
+</button>
+<div class="drop">Drop a model and its textures here</div>
+<div id="status" role="status">Loading studio…</div>
+</div>
+</section>
+<aside>
+<div class="heading"><h1>Render settings</h1><button id="reset"><i data-i="reset"></i>Reset</button></div>
+<div class="group"><div class="label">Style</div><div class="switch" id="styles"><button aria-pressed="true" id="pixel"><i data-i="pixel"></i>Pixel art</button><button aria-pressed="false" id="smooth"><i data-i="orb"></i>Smooth</button></div>
+<div class="line"><label for="outline">Outline</label><input id="ink" aria-label="Outline color" type="color" value="#18122c"><input id="outline" type="checkbox" checked></div></div>
+<div class="group"><div class="label">Rotation</div>
+<div id="pose"></div></div>
+<div class="group"><div class="label">Lighting</div><div class="lights"><button aria-pressed="true"><b></b>Studio</button><button><b></b>Warm</button><button><b></b>Cool</button></div></div>
+<div class="group output"><div class="label">Resolution</div><div id="sizes" class="switch"></div>
+<div class="line"><label for="transparent">Transparent background</label><input type="color" id="bg" value="#dcd6f6" aria-label="Background color" hidden><input type="checkbox" id="transparent" checked></div>
+</div>
+<button id="download" class="primary" disabled><i data-i="download"></i>Export PNG</button>
+</aside>
+</main>
+<dialog id="maps" aria-labelledby="mapsTitle">
+<div class="heading"><h1 id="mapsTitle">FBX textures</h1><button id="closeMaps" aria-label="Close textures"><i data-i="close"></i></button></div>
+<p id="mapInfo"></p>
+<button id="addImages"><i data-i="upload"></i>Add texture files</button>
+<input hidden id="images" type="file" multiple accept=".png,.jpg,.jpeg,.bmp,.webp,.tga">
+<h2>Base color by material</h2>
+<p>Keep the original mapping or choose a replacement image for each material.</p>
+<form id="choices"><div id="slots"></div><button class="primary">Apply textures</button></form>
+</dialog>
+<dialog id="guide"><button id="close" aria-label="Close"><i data-i="close"></i></button><h1>How to use SpritePress</h1>
+<h2>Choose a model</h2><p>Drop a file onto the studio or choose Import model. Use a self-contained GLB or glTF for materials and textures. OBJ and STL import as plain geometry. Choose one model at a time, up to 50 MB including images. Compressed meshes aren’t supported.</p>
+<h2>Import an FBX</h2><p>Embedded textures load automatically. Select or drop the FBX and its PNG, JPEG, WebP, BMP or TGA files together. Keep the original filenames. Use Textures beside the filename to add missing images or assign a different base color image. Materials need UVs to display a texture.</p>
+<h2>Frame the shot</h2><p>Drag the model to rotate it. Use Roll to tilt it, then scroll or use + and − to zoom. Click the percentage to fit the model. The corners mark the PNG edges.</p>
+<h2>Export your icon</h2><p>3D view shows the smooth model. Icon shows the finished pixels. Export PNG always saves the icon at your chosen size, without the studio grid. Files are processed locally in your browser.</p></dialog>
+<script src="app.js"></script></body></html>
