@@ -4,12 +4,18 @@
   "type": "module",
   "packageManager": "pnpm@11.25.0",
   "dependencies": {
-    "three": "0.180.0",
-    "esbuild": "0.25.10",
+    "@fontsource-variable/inter": "5.2.8",
     "@fontsource-variable/space-grotesk": "5.2.9",
-    "@fontsource-variable/inter": "5.2.8"
+    "esbuild": "0.25.10",
+    "playwright-core": "1.62.1",
+    "three": "0.180.0"
   },
   "scripts": {
-    "build": "esbuild main.js --bundle --minify --outfile=dist/app.js"
+    "build": "esbuild main.js --bundle --minify --outfile=dist/app.js",
+    "icons": "node cli.js",
+    "test:cli": "node check-cli.js"
+  },
+  "bin": {
+    "spritepress": "./cli.js"
   }
 }

@@ -1,44 +1,36 @@
 import * as T from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {OBJLoader} from 'three/addons/loaders/OBJLoader.js';
-import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+import {addOutline,importModel} from './renderer.js';
 import {STLExporter} from 'three/addons/exporters/STLExporter.js';
 import {OBJExporter} from 'three/addons/exporters/OBJExporter.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import assert from 'node:assert/strict';
 globalThis.self=globalThis;
-function gltf(buffer){
- const manager=new T.LoadingManager();
- manager.setURLModifier(u=>{if(!/^(blob:|data:)/i.test(u))throw Error('Use an embedded GLB');return u});
- let failed=false;manager.onError=()=>failed=true;
- return new GLTFLoader(manager).parseAsync(buffer,'').then(g=>{if(failed)throw Error('Texture failed');return g.scene})
-}
-function prepare(obj){
- let triangles=0;
- obj.traverse(m=>{
-  if(m.isLight||m.isCamera)m.visible=false;
-  if(!m.isMesh)return;
-  const g=m.geometry;
-  triangles+=(g.index?.count??g.attributes.position.count)/3;
-  if(!g.attributes.normal)g.computeVertexNormals();
- });
- if(!triangles||triangles>2000000)throw Error('Invalid mesh');
- const bounds=new T.Box3().setFromObject(obj,true),extent=bounds.getSize(new T.Vector3()),s=Math.max(...extent);
- if(!Number.isFinite(s)||s<=0)throw Error('Empty model');
- const group=new T.Group();group.add(obj);group.scale.setScalar(2/s);
- return group
-}
-
-// Generate a minimal mesh in memory for the loader checks.
 globalThis.FileReader=class {
  async readAsArrayBuffer(blob){this.result=await blob.arrayBuffer();this.onloadend()}
 };
-const bytes=await new GLTFExporter().parseAsync(new T.Mesh(new T.BoxGeometry(1,2,3)),{binary:true});
-const obj=prepare(await gltf(bytes));
-obj.updateMatrixWorld(true);
-const n=new T.Box3().setFromObject(obj,true).getSize(new T.Vector3());
-assert(Math.abs(Math.max(...n)-2)<.00001);
-const stl=new STLExporter().parse(obj,{binary:true});
-prepare(new T.Mesh(new STLLoader().parse(stl.buffer)));
-prepare(new OBJLoader().parse(new OBJExporter().parse(obj)));
+const mesh=new T.Mesh(new T.BoxGeometry(1,2,3));
+const formats={
+ glb:await new GLTFExporter().parseAsync(mesh,{binary:true}),
+ stl:new STLExporter().parse(mesh,{binary:true}).buffer,
+ obj:new OBJExporter().parse(mesh)
+};
+for(const [ext,bytes] of Object.entries(formats)){
+ const {object}=await importModel(new File([bytes],'test.'+ext));
+ const n=new T.Box3().setFromObject(object,true).getSize(new T.Vector3());
+ assert(Math.abs(Math.max(...n)-2)<.00001);
+}
 console.log('Parsed GLB, OBJ and binary STL');
+
+// Keep the center color and an exact radius on each axis, even at a row edge.
+for(const width of [1,3,8]){
+ const n=24,pixels=new Uint8ClampedArray(n*n*4);
+ const offset=(x,y)=>(y*n+x)*4;
+ pixels.set([1,2,3,255],offset(0,10));
+ addOutline(pixels,n,'#abcdef',width);
+ assert.deepEqual([...pixels.slice(offset(0,10),offset(1,10))],[1,2,3,255]);
+ for(let x=1;x<=width;x++)assert.deepEqual([...pixels.slice(offset(x,10),offset(x+1,10))],[171,205,239,255]);
+ assert.equal(pixels[offset(width+1,10)+3],0);
+ assert.equal(pixels[offset(n-1,9)+3],0);
+ assert.equal(pixels[offset(1,11)+3],width===1?0:255);
+}
+console.log('Outline width, interior, color and row boundaries passed.');

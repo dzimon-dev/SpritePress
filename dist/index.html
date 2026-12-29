@@ -28,7 +28,10 @@
 <aside>
 <div class="heading"><h1>Render settings</h1><button id="reset"><i data-i="reset"></i>Reset</button></div>
 <div class="group"><div class="label">Style</div><div class="switch" id="styles"><button aria-pressed="true" id="pixel"><i data-i="pixel"></i>Pixel art</button><button aria-pressed="false" id="smooth"><i data-i="orb"></i>Smooth</button></div>
-<div class="line"><label for="outline">Outline</label><input id="ink" aria-label="Outline color" type="color" value="#18122c"><input id="outline" type="checkbox" checked></div></div>
+<div class="line"><label for="outline">Outline</label><div id="stroke" title="Outline thickness in output pixels">
+<input id="outlineWidth" type="range" min="1" step="1" aria-label="Outline thickness">
+<output for="outlineWidth" id="widthValue"></output>
+</div><input id="ink" aria-label="Outline color" type="color" value="#18122c"><input id="outline" type="checkbox" checked></div></div>
 <div class="group"><div class="label">Rotation</div>
 <div id="pose"></div></div>
 <div class="group"><div class="label">Lighting</div><div class="lights"><button aria-pressed="true"><b></b>Studio</button><button><b></b>Warm</button><button><b></b>Cool</button></div></div>
@@ -51,5 +54,5 @@
 <h2>Choose a model</h2><p>Drop a file onto the studio or choose Import model. Use a self-contained GLB or glTF for materials and textures. OBJ and STL import as plain geometry. Choose one model at a time, up to 50 MB including images. Compressed meshes aren’t supported.</p>
 <h2>Import an FBX</h2><p>Embedded textures load automatically. Select or drop the FBX and its PNG, JPEG, WebP, BMP or TGA files together. Keep the original filenames. Use Textures beside the filename to add missing images or assign a different base color image. Materials need UVs to display a texture.</p>
 <h2>Frame the shot</h2><p>Drag the model to rotate it. Use Roll to tilt it, then scroll or use + and − to zoom. Click the percentage to fit the model. The corners mark the PNG edges.</p>
-<h2>Export your icon</h2><p>3D view shows the smooth model. Icon shows the finished pixels. Export PNG always saves the icon at your chosen size, without the studio grid. Files are processed locally in your browser.</p></dialog>
+<h2>Export your icon</h2><p>3D view shows the smooth model. Icon shows the finished pixels. Use the Outline slider to set the width in pixels at the selected resolution. Export PNG always saves the icon at your chosen size, without the studio grid. Files are processed locally in your browser.</p></dialog>
 <script src="app.js"></script></body></html>

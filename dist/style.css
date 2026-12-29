@@ -34,3 +34,6 @@ aside{background:white;border:1px solid #dfdfde;border-radius:16px;padding:23px 
 #download:disabled{background:#e8e8ea;color:#74747c;cursor:default;box-shadow:none}
 .stage:has(#empty:not([hidden])){touch-action:pan-y}
 .stage:has(#empty:not([hidden])) #status{bottom:15px}
+#stroke{display:flex;align-items:center;gap:12px;flex:1;min-width:0;margin-left:5px}
+#stroke input{min-width:0;flex:1;height:24px;background:linear-gradient(90deg,var(--accent) var(--progress),#e6e6e7 var(--progress)) center / 100% 5px no-repeat}
+#stroke output{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:44px;text-align:center;border:1px solid var(--line);border-radius:6px;padding:4px 5px}

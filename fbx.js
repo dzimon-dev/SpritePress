@@ -34,6 +34,7 @@ export async function readFBX(bytes, files, overrides = new Map(), decodeImage =
   const manager = new T.LoadingManager();
   const sources = new Map(), objects = new Set(), decoded = new Map(), used = new Set();
   const missing = new Set(), failed = new Set();
+  let totalBytes = bytes.byteLength;
   const local = new T.Loader(manager);
   local.load = path => {
     const texture = new T.Texture();
@@ -63,6 +64,9 @@ export async function readFBX(bytes, files, overrides = new Map(), decodeImage =
             missing.add(basename(path));
             return null;
           }
+          // Count only referenced sidecars. A CLI input folder may contain other models' images.
+          totalBytes += blob.size;
+          if (totalBytes > 50000000) throw Error('FBX and linked textures exceed 50 MB');
           used.add(key);
           tga = /\.tga$/i.test(blob.name);
         }
