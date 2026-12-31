@@ -12,7 +12,7 @@ import {STLExporter} from 'three/addons/exporters/STLExporter.js';
 import {OBJExporter} from 'three/addons/exporters/OBJExporter.js';
 import {launchBrowser} from './headless.js';
 
-const root=await mkdtemp(join(tmpdir(),'spritepress-'));
+const root=await mkdtemp(join(tmpdir(),'spritecooker-'));
 const input=join(root,'models'),out=join(root,'icons'),nested=join(input,'nested');
 const config=join(root,'angles.json');
 const run=(...args)=>promisify(execFile)(process.execPath,['cli.js',input,'-r','--out',out,'--sizes','32,96','--config',config,...args]);

@@ -9,7 +9,7 @@ import {fileKey,imagePattern} from './fbx.js';
 import {startStudio} from './headless.js';
 
 const help = [
- 'SpritePress · model to PNG',
+ 'SpriteCooker · model to PNG',
  'Usage: node cli.js <file-or-folder> [options]',
  '',
  '  -o, --out DIR            Output folder (default: icons next to the input models)',
@@ -177,4 +177,4 @@ async function run(){
   console.log(written+' PNGs written, '+skipped+' skipped, '+failed+' models failed.');
   if(failed)process.exitCode=1;
 }
-run().catch(e=>{console.error('SpritePress: '+e.message);process.exitCode=1});
+run().catch(e=>{console.error('SpriteCooker: '+e.message);process.exitCode=1});

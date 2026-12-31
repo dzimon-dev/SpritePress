@@ -1,5 +1,5 @@
 {
-  "name": "spritepress",
+  "name": "spritecooker",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.25.0",
@@ -16,6 +16,6 @@
     "test:cli": "node check-cli.js"
   },
   "bin": {
-    "spritepress": "./cli.js"
+    "spritecooker": "./cli.js"
   }
 }

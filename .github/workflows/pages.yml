@@ -1,4 +1,4 @@
-name: Publish SpritePress
+name: Publish SpriteCooker
 on:
   push:
     branches: [main]

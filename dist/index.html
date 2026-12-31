@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SpritePress · 3D icon studio</title>
+<title>SpriteCooker · 3D icon studio</title>
 <meta name="description" content="Make transparent game icons from FBX, GLB, OBJ and STL models. Compose, light and export pixel art or smooth PNGs in your browser.">
 <link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff612c' d='M1 8 16 0 31 8 31 24 16 32 1 24Z'/%3E%3C/svg%3E"></head>
 <body>
-<header><div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path fill="#ff632d" d="M17 1h4v3h6v3h6v6h-6v3h-6v3h-6v-3H9v-3H3V7h6V4h8zM3 16h6v3h6v3h2v13h-2v-3H9v-3H3zM33 16v13h-6v3h-6v3h-2V22h2v-3h6v-3z"/></svg>SpritePress</div>
+<header><div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path fill="#ff632d" d="M17 1h4v3h6v3h6v6h-6v3h-6v3h-6v-3H9v-3H3V7h6V4h8zM3 16h6v3h6v3h2v13h-2v-3H9v-3H3zM33 16v13h-6v3h-6v3h-2V22h2v-3h6v-3z"/></svg>SpriteCooker</div>
 <button id="help"><i data-i="help"></i> <span>How to use</span></button><button class="primary" id="import"><i data-i="upload"></i>Import model</button>
 <input hidden id="file" type="file" multiple accept=".fbx,.glb,.gltf,.stl,.obj,.png,.jpg,.jpeg,.bmp,.webp,.tga"></header>
 <main><section class="workbench">
@@ -50,7 +50,7 @@
 <p>Keep the original mapping or choose a replacement image for each material.</p>
 <form id="choices"><div id="slots"></div><button class="primary">Apply textures</button></form>
 </dialog>
-<dialog id="guide"><button id="close" aria-label="Close"><i data-i="close"></i></button><h1>How to use SpritePress</h1>
+<dialog id="guide"><button id="close" aria-label="Close"><i data-i="close"></i></button><h1>How to use SpriteCooker</h1>
 <h2>Choose a model</h2><p>Drop a file onto the studio or choose Import model. Use a self-contained GLB or glTF for materials and textures. OBJ and STL import as plain geometry. Choose one model at a time, up to 50 MB including images. Compressed meshes aren’t supported.</p>
 <h2>Import an FBX</h2><p>Embedded textures load automatically. Select or drop the FBX and its PNG, JPEG, WebP, BMP or TGA files together. Keep the original filenames. Use Textures beside the filename to add missing images or assign a different base color image. Materials need UVs to display a texture.</p>
 <h2>Frame the shot</h2><p>Drag the model to rotate it. Use Roll to tilt it, then scroll or use + and − to zoom. Click the percentage to fit the model. The corners mark the PNG edges.</p>
